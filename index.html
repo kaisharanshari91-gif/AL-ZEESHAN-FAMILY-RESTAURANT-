@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SHAHI HANDI — Royal Dum Biryani & Mughlai Kitchen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #070605;
+      --bg-secondary: #0f0d0b;
+      --bg-card: #14110e;
+      --gold: #d4a34a;
+      --gold-light: #f0cf85;
+      --gold-dim: rgba(212, 163, 74, 0.22);
+      --cream: #f5efe6;
+      --muted: #9a8f82;
+      --border: rgba(245, 239, 230, 0.1);
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --blue: #3498db;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-primary);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    /* ==================== PRELOADER ==================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #050404;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .handi-icon { width: 54px; height: 54px; color: var(--gold); animation: floatHandi 2s ease-in-out infinite; }
+    @keyframes floatHandi { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .steam-path { animation: steamRise 1.6s ease-in-out infinite; }
+    @keyframes steamRise { 0% { opacity: 0.2; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-3px); } 100% { opacity: 0.2; transform: translateY(3px); } }
+    .loader-num { font-family: var(--font-editorial); font-size: clamp(3rem, 8vw, 5.2rem); color: var(--cream); line-height: 1; }
+    .loader-num span.pct { font-size: 0.45em; color: var(--gold); vertical-align: super; }
+    .loader-sub { font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--muted); }
+    .loader-bar-wrap { width: 140px; height: 1px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .loader-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.08s linear; }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 14px clamp(14px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(7,6,5,0.92) 0%, rgba(7,6,5,0) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background 0.3s ease;
+    }
+    header.scrolled { background: rgba(7, 6, 5, 0.95); border-bottom-color: var(--border); }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid; place-items: center;
+      color: var(--gold); font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+    }
+    .brand-text { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    .table-badge {
+      display: none; align-items: center; gap: 6px;
+      background: rgba(212, 163, 74, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+    }
+    .table-badge.visible { display: inline-flex; }
+    .table-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-counter-nav {
+      background: rgba(20, 17, 14, 0.9);
+      border: 1px solid rgba(212, 163, 74, 0.45);
+      color: var(--gold-light);
+      padding: 8px 13px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.25s;
+    }
+    .btn-counter-nav:hover { background: rgba(212, 163, 74, 0.2); border-color: var(--gold); }
+    .btn-outline-sm {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      padding: 8px 13px; border-radius: 999px;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.25s;
+    }
+    .btn-outline-sm:hover { background: var(--gold); color: #090705; }
+    .btn-cart {
+      background: var(--gold); color: #090705; border: none;
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; display: flex; align-items: center; gap: 7px; transition: transform 0.2s, background 0.2s;
+    }
+    .btn-cart:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .cart-count { background: #090705; color: var(--gold-light); min-width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.7rem; font-weight: 700; padding: 0 5px; }
+
+    /* ==================== HERO SHOWCASE ==================== */
+    .hero-showcase {
+      position: relative; min-height: 100svh;
+      padding: 90px clamp(18px, 4vw, 56px) 34px;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      background: radial-gradient(circle at 55% 48%, rgba(188, 120, 42, 0.17) 0%, rgba(7, 6, 5, 0.96) 58%, #050404 100%);
+    }
+    #emberCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .hero-grid {
+      position: relative; z-index: 3; flex: 1;
+      display: grid; grid-template-columns: minmax(250px, 340px) 1fr 56px;
+      align-items: center; gap: 20px; max-width: 1400px; width: 100%; margin: 0 auto;
+    }
+    .hero-info { display: flex; flex-direction: column; align-items: flex-start; z-index: 5; }
+    .dish-number { font-family: var(--font-editorial); font-size: clamp(3rem, 5vw, 4.4rem); color: var(--gold); line-height: 0.9; margin-bottom: 10px; display: flex; align-items: baseline; gap: 8px; }
+    .dish-number small { font-family: var(--font-sans); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.16em; }
+    .dish-tag { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); opacity: 0.85; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--gold-dim); }
+    .dish-title { font-family: var(--font-display); font-size: clamp(2rem, 3.3vw, 3.1rem); font-weight: 500; line-height: 1.08; color: var(--cream); margin-bottom: 14px; }
+    .dish-title em { font-style: italic; color: var(--gold-light); font-weight: 400; }
+    .dish-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 22px; max-width: 310px; }
+    .dish-price-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .dish-price { font-family: var(--font-editorial); font-size: 2rem; font-weight: 600; color: var(--cream); }
+    .btn-hero-add {
+      background: linear-gradient(135deg, var(--gold), #b9832a);
+      color: #090705; border: none; padding: 11px 20px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.25s; box-shadow: 0 10px 28px rgba(212, 163, 74, 0.25);
+    }
+    .btn-hero-add:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(212, 163, 74, 0.4); }
+
+    .hero-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 460px; user-select: none; }
+    .stage-glow { position: absolute; width: min(460px, 78vw); height: min(460px, 78vw); border-radius: 50%; background: radial-gradient(circle, rgba(212, 163, 74, 0.25) 0%, rgba(212, 163, 74, 0.05) 45%, transparent 72%); filter: blur(24px); z-index: 1; transition: background 0.6s ease; }
+    .dish-visual-wrap { position: relative; z-index: 2; width: min(420px, 74vw); height: min(370px, 66vw); display: flex; align-items: center; justify-content: center; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease; }
+    .dish-visual-wrap.switching { opacity: 0; transform: scale(0.86) translateY(24px) rotate(-3deg); }
+    .dish-photo-ring { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(212, 163, 74, 0.18); background: #110e0b; }
+    .dish-photo-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 55px 22px #070605; pointer-events: none; }
+    .dish-photo { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6s ease; }
+    .steam-overlay { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 180px; height: 120px; pointer-events: none; z-index: 4; display: flex; justify-content: space-around; }
+    .steam-wisp { width: 24px; height: 90px; background: radial-gradient(ellipse at center, rgba(255, 245, 230, 0.28) 0%, transparent 72%); filter: blur(10px); border-radius: 50%; animation: wispUp 3.2s ease-in-out infinite; }
+    .steam-wisp:nth-child(2) { animation-delay: 1s; height: 110px; }
+    .steam-wisp:nth-child(3) { animation-delay: 2s; height: 80px; }
+    @keyframes wispUp { 0% { transform: translateY(35px) scaleX(0.8); opacity: 0; } 40% { opacity: 0.7; } 100% { transform: translateY(-45px) scaleX(1.6); opacity: 0; } }
+    .hero-giant-word { position: relative; z-index: 5; margin-top: -54px; font-family: var(--font-display); font-size: clamp(3.6rem, 10.5vw, 8.8rem); font-weight: 900; line-height: 0.92; letter-spacing: -0.02em; color: var(--cream); text-shadow: 0 18px 44px rgba(0, 0, 0, 0.92); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease; text-align: center; }
+    .hero-giant-word.switching { opacity: 0; transform: translateY(28px); }
+    .hero-rail { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 6; }
+    .rail-dot { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245, 239, 230, 0.14); background: rgba(15, 13, 11, 0.65); color: var(--muted); font-size: 0.68rem; font-weight: 600; cursor: pointer; transition: all 0.3s; display: grid; place-items: center; }
+    .rail-dot.active { background: var(--gold); border-color: var(--gold); color: #090705; transform: scale(1.14); box-shadow: 0 0 18px rgba(212, 163, 74, 0.45); }
+    .hero-footer { position: relative; z-index: 5; max-width: 1400px; width: 100%; margin: 18px auto 0; display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(245, 239, 230, 0.08); }
+    .scroll-hint { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    .scroll-hint-line { width: 36px; height: 1px; background: var(--gold); display: inline-block; }
+    .hero-arrows { display: flex; align-items: center; gap: 10px; }
+    .arrow-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: rgba(20, 17, 14, 0.8); color: var(--cream); cursor: pointer; font-size: 1rem; display: grid; place-items: center; transition: all 0.25s; }
+    .arrow-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .slide-counter { font-family: var(--font-editorial); font-size: 1.05rem; color: var(--muted); min-width: 54px; text-align: center; }
+    .slide-counter strong { color: var(--gold-light); }
+
+    /* ==================== SECTIONS ==================== */
+    section.block { padding: clamp(72px, 10vw, 130px) clamp(18px, 5vw, 64px); max-width: 1360px; margin: 0 auto; }
+    .eyebrow { font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: inline-block; }
+    .story-section { padding: clamp(80px, 12vw, 150px) clamp(20px, 6vw, 80px); max-width: 1120px; margin: 0 auto; }
+    .story-text { font-family: var(--font-editorial); font-size: clamp(1.9rem, 4.3vw, 3.6rem); line-height: 1.24; color: rgba(245, 239, 230, 0.18); }
+    .story-chunk { transition: color 0.6s ease; }
+    .story-chunk.lit { color: var(--cream); }
+    .story-chunk.lit em { color: var(--gold-light); font-style: italic; }
+
+    .craft-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+    .craft-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.35s ease, border-color 0.35s ease; }
+    .craft-card:hover { transform: translateY(-6px); border-color: var(--gold-dim); }
+    .craft-img-wrap { height: 220px; overflow: hidden; }
+    .craft-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.84); transition: transform 0.6s ease; }
+    .craft-card:hover .craft-img-wrap img { transform: scale(1.08); }
+    .craft-body { padding: 20px; }
+    .craft-step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .craft-num { font-family: var(--font-editorial); font-size: 1.7rem; color: var(--gold); }
+    .craft-title { font-family: var(--font-display); font-size: 1.25rem; color: var(--cream); }
+    .craft-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+    .masked-banner { padding: clamp(64px, 10vw, 120px) 16px; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: radial-gradient(circle at center, rgba(212, 163, 74, 0.08) 0%, transparent 65%); overflow: hidden; }
+    .masked-word { font-family: var(--font-display); font-size: clamp(3.6rem, 15.5vw, 14rem); font-weight: 900; line-height: 0.9; letter-spacing: 0.03em; text-transform: uppercase; background-image: url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85'); background-size: cover; background-position: center; -webkit-background-clip: text; background-clip: text; color: transparent; filter: brightness(1.15) contrast(1.1); animation: panBg 14s ease-in-out infinite alternate; }
+    @keyframes panBg { 0% { background-position: 50% 30%; } 100% { background-position: 50% 70%; } }
+    .masked-sub { font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.1rem, 2.4vw, 1.7rem); color: var(--gold-light); margin-top: 16px; }
+
+    .spices-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+    .spices-sticky { position: sticky; top: 110px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 4.8vw, 4rem); font-weight: 500; line-height: 1.06; color: var(--cream); margin-bottom: 18px; }
+    .section-title em { font-style: italic; color: var(--gold-light); font-weight: 400; }
+    .spices-photo-box { margin-top: 26px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); position: relative; height: 320px; }
+    .spices-photo-box img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.78); }
+    .spice-badge { position: absolute; bottom: 16px; left: 16px; background: rgba(7, 6, 5, 0.85); border: 1px solid var(--gold-dim); padding: 8px 14px; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--gold-light); text-transform: uppercase; }
+    .spice-list { border-top: 1px solid var(--border); }
+    .spice-item { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 14px; padding: 18px 10px; border-bottom: 1px solid var(--border); transition: background 0.25s, padding-left 0.25s; cursor: pointer; }
+    .spice-item:hover, .spice-item.active { background: rgba(212, 163, 74, 0.06); padding-left: 18px; }
+    .spice-idx { font-family: var(--font-editorial); font-size: 1.2rem; color: var(--gold); }
+    .spice-name { font-family: var(--font-display); font-size: 1.25rem; color: var(--cream); }
+    .spice-note { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .spice-origin { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); opacity: 0.78; }
+
+    .menu-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.08em; cursor: pointer; transition: all 0.25s; }
+    .filter-pill.active, .filter-pill:hover { background: var(--gold); border-color: var(--gold); color: #090705; font-weight: 600; }
+    .signature-menu-list { border-top: 1px solid var(--border); }
+    .menu-row { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 18px; padding: 20px 10px; border-bottom: 1px solid var(--border); transition: background 0.25s; }
+    .menu-row:hover { background: rgba(212, 163, 74, 0.05); }
+    .menu-thumb { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold-dim); }
+    .menu-row-title { font-family: var(--font-display); font-size: clamp(1.25rem, 2.5vw, 1.95rem); color: var(--cream); display: flex; align-items: center; gap: 10px; }
+    .menu-row:hover .menu-row-title { color: var(--gold-light); font-style: italic; }
+    .veg-dot { width: 11px; height: 11px; border-radius: 2px; border: 1.5px solid var(--green); display: inline-grid; place-items: center; flex-shrink: 0; }
+    .veg-dot::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .veg-dot.nonveg { border-color: var(--red); }
+    .veg-dot.nonveg::after { background: var(--red); }
+    .menu-row-desc { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .menu-row-right { display: flex; align-items: center; gap: 14px; }
+    .menu-price { font-family: var(--font-editorial); font-size: 1.45rem; font-weight: 600; color: var(--gold-light); min-width: 64px; text-align: right; }
+    .btn-add-mini { background: transparent; border: 1px solid var(--gold); color: var(--gold-light); padding: 7px 14px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .btn-add-mini:hover { background: var(--gold); color: #090705; }
+
+    .biryani-grid-box { margin-top: 56px; padding: 32px clamp(18px, 4vw, 40px); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px; }
+    .biryani-grid-title { font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .two-col-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 44px; }
+    .compact-dish { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed rgba(245, 239, 230, 0.1); }
+    .compact-dish h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 500; color: var(--cream); display: flex; align-items: center; gap: 8px; }
+    .compact-dish p { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+    .tandoor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+    .tandoor-card { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); min-height: 410px; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; cursor: pointer; }
+    .tandoor-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; filter: brightness(0.68); }
+    .tandoor-card:hover img { transform: scale(1.08); }
+    .tandoor-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,6,5,0.05) 30%, rgba(7,6,5,0.92) 100%); }
+    .tandoor-content { position: relative; z-index: 2; }
+    .tandoor-content h3 { font-family: var(--font-display); font-size: 1.7rem; font-style: italic; color: var(--cream); margin-bottom: 6px; }
+    .tandoor-content p { font-size: 0.82rem; color: #cfc5b8; margin-bottom: 14px; }
+    .tandoor-foot { display: flex; align-items: center; justify-content: space-between; }
+
+    .patience-section { padding: clamp(90px, 13vw, 160px) 20px; text-align: center; background: radial-gradient(circle at 50% 50%, rgba(212, 163, 74, 0.14) 0%, transparent 62%); }
+    .patience-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 200px 1fr 200px; align-items: center; gap: 24px; }
+    .side-food-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--gold-dim); height: 220px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75); }
+    .side-food-card img { width: 100%; height: 100%; object-fit: cover; }
+    .patience-title { font-family: var(--font-display); font-size: clamp(2.8rem, 7.5vw, 6.2rem); font-weight: 700; line-height: 0.96; }
+    .patience-title span { display: block; }
+    .patience-title .gold-line { color: var(--gold); font-style: italic; }
+
+    footer { border-top: 1px solid var(--border); padding: clamp(76px, 11vw, 140px) clamp(18px, 5vw, 64px) 42px; background: linear-gradient(180deg, #070605 0%, #0d0a07 100%); }
+    .footer-inner { max-width: 1320px; margin: 0 auto; }
+    .footer-cta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; padding-bottom: 52px; border-bottom: 1px solid var(--border); }
+    .lift-title { font-family: var(--font-display); font-size: clamp(2.8rem, 7vw, 5.8rem); line-height: 0.96; font-weight: 500; }
+    .lift-title em { display: block; font-style: italic; color: var(--gold-light); }
+    .footer-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-gold-lg { background: var(--gold); color: #090705; border: none; padding: 13px 22px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; }
+    .btn-gold-lg:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost-lg { background: transparent; color: var(--cream); border: 1px solid var(--border); padding: 13px 22px; border-radius: 999px; font-size: 0.77rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; }
+    .btn-ghost-lg:hover { border-color: var(--gold); color: var(--gold-light); }
+    .footer-meta { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 0.84rem; color: var(--muted); }
+    .footer-meta strong { display: block; color: var(--cream); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; }
+    .owner-bar { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.75rem; color: var(--muted); }
+
+    /* ==================== FLOATING TRACKER ==================== */
+    .track-floating-btn {
+      position: fixed; bottom: 20px; right: 18px; z-index: 1500;
+      display: none; align-items: center; gap: 10px;
+      background: #14110e; border: 1px solid var(--gold); color: var(--cream);
+      padding: 11px 18px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
+    .track-floating-btn.show { display: inline-flex; }
+
+    /* ==================== DRAWER & MODALS ==================== */
+    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s; }
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(435px, 100vw);
+      background: #100d0a; border-left: 1px solid var(--border); z-index: 2100;
+      display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-head h3 { font-family: var(--font-display); font-size: 1.35rem; }
+    .close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--cream); font-size: 1rem; cursor: pointer; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 12px 20px; }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+    .cart-item-price { font-size: 0.78rem; color: var(--gold-light); margin-top: 2px; }
+    .qty-box { display: flex; align-items: center; gap: 10px; border: 1px solid var(--gold-dim); border-radius: 999px; padding: 3px 10px; }
+    .qty-box button { background: none; border: none; color: var(--gold-light); font-size: 1rem; cursor: pointer; width: 20px; }
+
+    .drawer-foot { padding: 14px 18px 20px; border-top: 1px solid var(--border); background: #0b0907; max-height: 62vh; overflow-y: auto; }
+    .detected-pill { display: none; align-items: center; justify-content: space-between; background: rgba(46, 204, 113, 0.12); border: 1px solid rgba(46, 204, 113, 0.4); color: #a9f5c8; padding: 7px 12px; border-radius: 10px; font-size: 0.76rem; margin-bottom: 9px; }
+    .detected-pill.show { display: flex; }
+
+    .security-status-box {
+      display: none;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      margin-bottom: 9px;
+      border: 1px solid var(--border);
+      background: #15120e;
+      color: var(--muted);
+    }
+    .security-status-box.show { display: block; }
+    .security-status-box.ok { border-color: rgba(46, 204, 113, 0.45); background: rgba(46, 204, 113, 0.1); color: #9cf5be; }
+    .security-status-box.err { border-color: rgba(231, 76, 60, 0.55); background: rgba(231, 76, 60, 0.12); color: #f5b7b1; }
+
+    .field-label { display: block; font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .field-input, select.field-input {
+      width: 100%; background: #17130f; border: 1px solid var(--border); color: var(--cream);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; margin-bottom: 9px; outline: none; font-family: var(--font-sans);
+    }
+    .field-input:focus { border-color: var(--gold); }
+
+    .pay-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 10px; }
+    .pay-opt { background: #17130f; border: 1px solid var(--border); color: var(--muted); padding: 9px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
+    .pay-opt.active { background: rgba(212, 163, 74, 0.16); border-color: var(--gold); color: var(--gold-light); }
+
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 10px; font-size: 0.94rem; }
+    .total-row strong { font-family: var(--font-editorial); font-size: 1.65rem; color: var(--gold-light); }
+
+    .btn-upi-pay {
+      width: 100%; background: linear-gradient(135deg, #27ae60, #1f8e4d); color: #fff; border: none;
+      padding: 13px; border-radius: 999px; font-size: 0.79rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; margin-bottom: 6px;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -45%) scale(0.95);
+      width: min(450px, 92vw); max-height: 90vh; overflow-y: auto;
+      background: #120f0c; border: 1px solid var(--gold-dim); border-radius: 20px; padding: 24px;
+      z-index: 2200; opacity: 0; visibility: hidden; transition: all 0.3s;
+    }
+    .modal.open { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+    .modal h3 { font-family: var(--font-display); font-size: 1.55rem; margin-bottom: 6px; }
+    .modal p.sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+
+    .qr-box { background: #ffffff; padding: 14px; border-radius: 16px; width: 200px; height: 200px; margin: 12px auto 12px; display: grid; place-items: center; }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+    .upi-id-pill { display: flex; align-items: center; justify-content: space-between; background: #1a1511; border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; margin-bottom: 12px; }
+    .copy-mini { background: var(--gold); color: #090705; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+
+    .success-check { width: 54px; height: 54px; border-radius: 50%; background: rgba(46, 204, 113, 0.16); border: 1.5px solid var(--green); color: var(--green); display: grid; place-items: center; font-size: 1.6rem; margin: 0 auto 12px; }
+    .tracker-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 16px 0; text-align: center; }
+    .t-step { padding: 8px 4px; border-radius: 10px; background: #1a1511; border: 1px solid var(--border); font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .t-step.done { background: rgba(212, 163, 74, 0.16); border-color: var(--gold); color: var(--gold-light); }
+    .t-step.current { background: rgba(46, 204, 113, 0.18); border-color: var(--green); color: #8bf5b5; }
+    .receipt-box { background: #0d0b09; border: 1px dashed rgba(212, 163, 74, 0.35); border-radius: 14px; padding: 14px; margin-bottom: 16px; font-size: 0.84rem; }
+    .receipt-line { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .receipt-line:last-child { border-bottom: none; }
+
+    /* ==================== COUNTER POS & SETTINGS SCREEN ==================== */
+    .counter-screen { position: fixed; inset: 0; background: #080706; z-index: 3500; display: none; flex-direction: column; overflow: hidden; }
+    .counter-screen.open { display: flex; }
+
+    .counter-topbar {
+      padding: 12px clamp(14px, 3vw, 28px);
+      background: #110e0b; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .counter-title-box { display: flex; align-items: center; gap: 10px; }
+    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulseLive 1.4s infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+
+    .daily-code-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212, 163, 74, 0.14);
+      border: 1px solid var(--gold);
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.74rem; color: var(--cream);
+    }
+    .daily-code-pill strong {
+      font-size: 0.95rem; letter-spacing: 0.16em; color: var(--gold-light);
+    }
+    .daily-code-pill button {
+      background: var(--gold); color: #090705; border: none;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+    }
+
+    .counter-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: #181410; padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
+    .c-tab { background: transparent; border: none; color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .c-tab.active { background: var(--gold); color: #090705; }
+
+    .counter-body { flex: 1; overflow-y: auto; padding: 18px clamp(14px, 4vw, 34px) 48px; max-width: 1320px; width: 100%; margin: 0 auto; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: #13100d; border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .kpi-card span { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+    .kpi-card strong { font-family: var(--font-editorial); font-size: 1.95rem; color: var(--gold-light); }
+
+    .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .order-card { background: #14110e; border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .order-card.status-new { border-color: var(--gold); box-shadow: 0 0 24px rgba(212, 163, 74, 0.16); }
+    .order-card.status-ready { border-color: var(--green); }
+    .order-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .order-table-tag { background: var(--gold); color: #090705; font-weight: 800; font-size: 0.82rem; padding: 4px 11px; border-radius: 8px; display: inline-block; margin-bottom: 4px; }
+    .status-pill { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(212, 163, 74, 0.18); color: var(--gold-light); }
+    .status-pill.preparing { background: rgba(52, 152, 219, 0.2); color: #7cc4fa; }
+    .status-pill.ready { background: rgba(46, 204, 113, 0.2); color: #7ef2ad; }
+    .status-pill.served { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+
+    .order-items-list { font-size: 0.86rem; color: var(--cream); display: flex; flex-direction: column; gap: 6px; }
+    .order-items-list div { display: flex; justify-content: space-between; }
+    .order-card-foot { padding-top: 10px; border-top: 1px dashed var(--border); }
+    .order-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .act-btn { border: 1px solid var(--border); background: #1c1713; color: var(--cream); padding: 8px 6px; border-radius: 8px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .act-btn.prep { border-color: rgba(52, 152, 219, 0.5); color: #7cc4fa; }
+    .act-btn.ready { border-color: rgba(46, 204, 113, 0.5); color: #7ef2ad; }
+    .act-btn.done { border-color: rgba(212, 163, 74, 0.5); color: var(--gold-light); }
+
+    /* Settings Cards */
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .settings-card { background: #13100d; border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .settings-card h4 { font-family: var(--font-display); font-size: 1.3rem; color: var(--gold-light); margin-bottom: 5px; }
+    .settings-card p.hint { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Toggle Switch Row */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #1a1511; border: 1px solid var(--border);
+      padding: 11px 14px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .toggle-row strong { font-size: 0.84rem; color: var(--cream); display: block; }
+    .toggle-row small { font-size: 0.72rem; color: var(--muted); }
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #2d261f; border-radius: 999px; transition: 0.25s; }
+    .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: var(--cream); border-radius: 50%; transition: 0.25s; }
+    .switch input:checked + .slider { background: var(--green); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Table Chips Manager */
+    .table-chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .table-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #1a1511; border: 1px solid var(--gold-dim); color: var(--cream);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+    }
+    .table-chip:hover { border-color: var(--gold); color: var(--gold-light); }
+    .table-chip button {
+      background: rgba(231, 76, 60, 0.2); color: #f5b7b1; border: none;
+      width: 19px; height: 19px; border-radius: 50%; font-size: 0.72rem; cursor: pointer; display: grid; place-items: center;
+    }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .preset-btn {
+      background: #1a1511; border: 1px solid var(--border); color: var(--gold-light);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--gold); color: #090705; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--gold); color: #090705; padding: 11px 22px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; z-index: 5000; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+      .hero-info { order: 2; align-items: center; }
+      .hero-stage { order: 1; min-height: 310px; }
+      .hero-giant-word { margin-top: -36px; }
+      .hero-rail { order: 3; flex-direction: row; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+      .dish-desc { max-width: 95%; }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .spices-layout { grid-template-columns: 1fr; }
+      .spices-sticky { position: static; }
+      .two-col-menu { grid-template-columns: 1fr; }
+      .tandoor-grid { grid-template-columns: 1fr; }
+      .patience-grid { grid-template-columns: 1fr; }
+      .side-food-card { display: none; }
+      .footer-meta { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .craft-grid { grid-template-columns: 1fr; }
+      .btn-outline-sm { display: none; }
+      .brand-text { display: none; }
+      .menu-row { grid-template-columns: 48px 1fr; }
+      .menu-thumb { width: 46px; height: 46px; }
+      .menu-row-right { grid-column: 1 / -1; justify-content: space-between; padding-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <svg class="handi-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="steam-path" d="M24 18 C24 13, 27 12, 26 7" />
+      <path class="steam-path" d="M32 16 C32 11, 35 10, 34 5" style="animation-delay:0.4s" />
+      <path class="steam-path" d="M40 18 C40 13, 43 12, 42 7" style="animation-delay:0.8s" />
+      <path d="M16 26 H48" />
+      <path d="M20 26 C13 31, 13 48, 22 54 H42 C51 48, 51 31, 44 26" />
+      <path d="M22 23 C25 20, 39 20, 42 23" />
+    </svg>
+    <div class="loader-num"><span id="loaderCount">0</span><span class="pct">%</span></div>
+    <div class="loader-sub" id="loaderSub">Lifting the lid</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="topNav">
+    <div class="brand-group">
+      <a href="#top" class="brand">
+        <div class="brand-dot" id="brandInitial">S</div>
+        <span class="brand-text" id="brandNameNav">SHAHI HANDI</span>
+      </a>
+      <span class="table-badge" id="navTableBadge">Table 1</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#craft">Craft</a>
+      <a href="#spices">11 Spices</a>
+      <a href="#menu">Menu</a>
+      <a href="#tandoor">Tandoor</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-counter-nav" onclick="openCounterPinModal()" title="Staff & Counter Only">
+        🔒 Counter
+      </button>
+      <button class="btn-outline-sm" onclick="openBooking()">Reserve</button>
+      <button class="btn-cart" onclick="openCart()">
+        Order <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SHOWCASE (01 - 08) -->
+  <section class="hero-showcase" id="top">
+    <canvas id="emberCanvas"></canvas>
+
+    <div class="hero-grid">
+      <div class="hero-info">
+        <div class="dish-number">
+          <span id="heroNum">01</span>
+          <small>/ 08</small>
+        </div>
+        <div class="dish-tag" id="heroTag">SIGNATURE • DUM</div>
+        <h1 class="dish-title" id="heroTitle">Chicken Dum <em>Biryani</em></h1>
+        <p class="dish-desc" id="heroDesc"></p>
+        <div class="dish-price-row">
+          <div class="dish-price" id="heroPrice">₹349</div>
+          <button class="btn-hero-add" onclick="addActiveHeroDish()">+ Add to Order</button>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-glow" id="stageGlow"></div>
+        <div class="dish-visual-wrap" id="dishVisualWrap">
+          <div class="steam-overlay">
+            <div class="steam-wisp"></div>
+            <div class="steam-wisp"></div>
+            <div class="steam-wisp"></div>
+          </div>
+          <div class="dish-photo-ring">
+            <img id="heroPhoto" class="dish-photo" src="" alt="Signature Dish" />
+          </div>
+        </div>
+        <div class="hero-giant-word" id="heroWord">Biriyani</div>
+      </div>
+
+      <div class="hero-rail" id="heroRail"></div>
+    </div>
+
+    <div class="hero-footer">
+      <div class="scroll-hint">
+        <span class="scroll-hint-line"></span>
+        <span>Swipe or tap for next dish</span>
+      </div>
+      <div class="hero-arrows">
+        <button class="arrow-btn" onclick="prevDish()">←</button>
+        <div class="slide-counter"><strong id="slideNow">01</strong> / 08</div>
+        <button class="arrow-btn" onclick="nextDish()">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story-section" id="story">
+    <span class="eyebrow">The Philosophy of Dum</span>
+    <p class="story-text" id="storyText">
+      <span class="story-chunk">Every handi starts the night before. </span>
+      <span class="story-chunk">Meat rests in <em>yoghurt and Kashmiri chilli</em>, </span>
+      <span class="story-chunk">aged basmati is washed until the water runs clear, </span>
+      <span class="story-chunk">and <em>eleven whole spices</em> are toasted until the kitchen smells like a royal wedding. </span>
+      <span class="story-chunk">Then we layer it, seal the lid with dough, </span>
+      <span class="story-chunk">and leave it on <em>slow glowing embers</em>. </span>
+      <span class="story-chunk">That is dum — the oldest trick in Hyderabad, and the only one we use.</span>
+    </p>
+  </section>
+
+  <!-- 4-STEP CRAFT -->
+  <section class="block" id="craft">
+    <span class="eyebrow">Four Sacred Stages</span>
+    <h2 class="section-title">How every handi is <em>born.</em></h2>
+    <div class="craft-grid">
+      <div class="craft-card">
+        <div class="craft-img-wrap"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="Marinate" /></div>
+        <div class="craft-body">
+          <div class="craft-step-head"><span class="craft-num">01</span><h3 class="craft-title">Marinate</h3></div>
+          <p class="craft-desc">Overnight bath in hung curd, fresh ginger-garlic, golden birista, and stone-ground masala.</p>
+        </div>
+      </div>
+      <div class="craft-card">
+        <div class="craft-img-wrap"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80" alt="Parboil" /></div>
+        <div class="craft-body">
+          <div class="craft-step-head"><span class="craft-num">02</span><h3 class="craft-title">Parboil</h3></div>
+          <p class="craft-desc">Aged long-grain basmati simmered with bay leaf, shahi jeera, and green cardamom until 70% done.</p>
+        </div>
+      </div>
+      <div class="craft-card">
+        <div class="craft-img-wrap"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=700&q=80" alt="Layer" /></div>
+        <div class="craft-body">
+          <div class="craft-step-head"><span class="craft-num">03</span><h3 class="craft-title">Layer</h3></div>
+          <p class="craft-desc">Alternate blankets of spice-rich meat and fluffy rice drizzled with pure ghee, mint, and kesar milk.</p>
+        </div>
+      </div>
+      <div class="craft-card">
+        <div class="craft-img-wrap"><img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80" alt="Seal" /></div>
+        <div class="craft-body">
+          <div class="craft-step-head"><span class="craft-num">04</span><h3 class="craft-title">Seal & Dum</h3></div>
+          <p class="craft-desc">Locked tight with wheat dough so zero aroma escapes until the crust is cracked open at your table.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASKED BANNER -->
+  <div class="masked-banner">
+    <div class="masked-word">BIRIYANI</div>
+    <p class="masked-sub">Once at the table, never forgotten.</p>
+  </div>
+
+  <!-- 11 SPICES -->
+  <section class="block" id="spices">
+    <div class="spices-layout">
+      <div class="spices-sticky">
+        <span class="eyebrow">Freshly Roasted Daily</span>
+        <h2 class="section-title">Eleven spices.<br /><em>Toasted every morning.</em></h2>
+        <p style="color:var(--muted);font-size:0.92rem;max-width:410px;">
+          Every dawn, eleven whole spices are dry-roasted on cast iron and stone-ground fresh for that day's handis.
+        </p>
+        <div class="spices-photo-box">
+          <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80" alt="Spices" />
+          <div class="spice-badge" id="activeSpiceLabel">01 / 11 • Saffron (Kesar)</div>
+        </div>
+      </div>
+      <div class="spice-list" id="spiceList"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MENU -->
+  <section class="block" id="menu">
+    <div class="menu-header">
+      <div>
+        <span class="eyebrow">The Royal Menu</span>
+        <h2 class="section-title">Made for<br /><em>the whole table.</em></h2>
+      </div>
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="filterMenu('all', this)">All</button>
+        <button class="filter-pill" onclick="filterMenu('veg', this)">Pure Veg</button>
+        <button class="filter-pill" onclick="filterMenu('nonveg', this)">Non-Veg</button>
+        <button class="filter-pill" onclick="filterMenu('biryani', this)">Dum Biryani</button>
+      </div>
+    </div>
+
+    <div class="signature-menu-list" id="signatureMenuList"></div>
+
+    <div class="biryani-grid-box">
+      <div class="biryani-grid-title">Complete Handi Dum Biryani Selection</div>
+      <div class="two-col-menu" id="biryaniTwoCol"></div>
+    </div>
+  </section>
+
+  <!-- TANDOOR 3-CARD -->
+  <section class="block" id="tandoor">
+    <span class="eyebrow">Clay Oven Classics</span>
+    <h2 class="section-title">Straight from the <em>charcoal tandoor.</em></h2>
+    <div class="tandoor-grid">
+      <div class="tandoor-card" onclick="addToCartById('tandoori')">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" alt="Tandoori Chicken" />
+        <div class="tandoor-content">
+          <h3>Tandoori Chicken</h3>
+          <p>Char-grilled half chicken glazed with Kashmiri red chilli, smoked butter, and lime.</p>
+          <div class="tandoor-foot">
+            <span class="menu-price" style="text-align:left;">₹329</span>
+            <button class="btn-add-mini">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="tandoor-card" onclick="addToCartById('seekh')">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Seekh Kebab" />
+        <div class="tandoor-content">
+          <h3>Seekh Kebab</h3>
+          <p>Hand-minced spiced mutton skewered over live coals, served with mint chutney.</p>
+          <div class="tandoor-foot">
+            <span class="menu-price" style="text-align:left;">₹359</span>
+            <button class="btn-add-mini">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="tandoor-card" onclick="addToCartById('tikka')">
+        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80" alt="Paneer Tikka" />
+        <div class="tandoor-content">
+          <h3>Paneer Tikka</h3>
+          <p>Malai cottage cheese cubes roasted with bell peppers, ajwain, and tandoori spices.</p>
+          <div class="tandoor-foot">
+            <span class="menu-price" style="text-align:left;">₹279</span>
+            <button class="btn-add-mini">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUTTER. GHEE. PATIENCE. -->
+  <section class="patience-section">
+    <div class="patience-grid">
+      <div class="side-food-card"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" alt="Makhani" /></div>
+      <div class="patience-title">
+        <span>Butter.</span>
+        <span class="gold-line">Ghee.</span>
+        <span>Patience.</span>
+      </div>
+      <div class="side-food-card"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" alt="Dal" /></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <h2 class="lift-title">Come lift<em>the lid.</em></h2>
+        <div class="footer-cta-actions">
+          <button class="btn-gold-lg" onclick="openBooking()">Reserve a Table</button>
+          <button class="btn-ghost-lg" onclick="openCart()">View Your Order</button>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <div>
+          <strong>Location</strong>
+          <span id="footerAddress"></span>
+        </div>
+        <div>
+          <strong>Kitchen Hours</strong>
+          Daily • 12:00 PM – 11:30 PM (Fresh Dum Batch Every Hour)
+        </div>
+        <div>
+          <strong>Contact & Payments</strong>
+          <span id="footerPhone"></span>
+        </div>
+      </div>
+
+      <div class="owner-bar">
+        <span>Scan table QR to order directly — live status updates right here.</span>
+        <button class="btn-counter-nav" onclick="openCounterPinModal()">🔒 Counter Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CUSTOMER ORDER TRACKER -->
+  <button class="track-floating-btn" id="trackFloatingBtn" onclick="openLiveTrackerModal()">
+    <span class="live-dot"></span>
+    <span id="trackFloatingText">Track Order</span>
+  </button>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Your Handi Order</h3>
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsWrap"></div>
+
+    <div class="drawer-foot">
+      <div class="detected-pill" id="cartTablePill">
+        <span>QR Auto-Detected: <strong id="cartTableText">Table 1</strong></span>
+        <button onclick="unlockTableField()" style="background:none;border:none;color:#a9f5c8;text-decoration:underline;cursor:pointer;font-size:0.74rem;">Change</button>
+      </div>
+
+      <div class="security-status-box" id="gpsStatusBanner"></div>
+
+      <input type="text" id="custName" class="field-input" placeholder="Your Name" />
+
+      <!-- Table Dropdown populated from Counter Settings -->
+      <label class="field-label">Select Table Number</label>
+      <select id="custTable" class="field-input"></select>
+
+      <!-- Daily Table Code Box (Shown only when Counter turns ON Daily Code) -->
+      <div id="dailyCodeCustomerBox" style="display:none;">
+        <label class="field-label" style="color:var(--gold-light);">🔑 Today's Table Code (Ask Staff / Counter)</label>
+        <input type="text" id="custDailyCode" inputmode="numeric" maxlength="6" class="field-input" placeholder="Enter 4-digit table code" style="letter-spacing:0.25em;font-weight:700;text-align:center;" />
+      </div>
+
+      <div class="pay-switch">
+        <button class="pay-opt active" id="payOptUpi" onclick="setPaymentMode('UPI')">UPI Direct Pay</button>
+        <button class="pay-opt" id="payOptCash" onclick="setPaymentMode('CASH')">Pay at Counter / Cash</button>
+      </div>
+
+      <div class="total-row">
+        <span>Total Payable</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+
+      <button class="btn-upi-pay" id="btnCheckoutPrimary" onclick="handleCheckout()">Pay Now via UPI</button>
+    </div>
+  </aside>
+
+  <!-- UPI PAYMENT MODAL (NO WHATSAPP) -->
+  <div class="modal" id="upiModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <h3>Complete UPI Payment</h3>
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <p class="sub">Pay <strong id="upiAmountText" style="color:var(--gold-light);">₹0</strong> using PhonePe, GPay, Paytm, or scan the QR below.</p>
+
+    <div class="qr-box">
+      <img id="upiQrImg" src="" alt="UPI Payment QR" />
+    </div>
+
+    <div class="upi-id-pill">
+      <span>UPI ID: <strong id="upiIdDisplay" style="color:var(--gold-light);"></strong></span>
+      <button class="copy-mini" onclick="copyUpiId()">Copy</button>
+    </div>
+
+    <button class="btn-upi-pay" onclick="launchUpiApp()">Open PhonePe / GPay / Paytm</button>
+    <button class="btn-gold-lg" style="width:100%;" onclick="finalizeCustomerOrder('UPI PAID')">Payment Done → Confirm Order</button>
+  </div>
+
+  <!-- IN-APP ORDER CONFIRMATION & LIVE TRACKER MODAL -->
+  <div class="modal" id="orderSuccessModal">
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="success-check">✓</div>
+    <h3 style="text-align:center;">Order Sent to Kitchen!</h3>
+    <p class="sub" style="text-align:center;margin-bottom:10px;" id="receiptSubtitle"></p>
+
+    <div class="tracker-steps" id="trackerSteps">
+      <div class="t-step" data-step="new">1. Received</div>
+      <div class="t-step" data-step="preparing">2. Cooking</div>
+      <div class="t-step" data-step="ready">3. Ready</div>
+      <div class="t-step" data-step="served">4. Served</div>
+    </div>
+
+    <div class="receipt-box" id="receiptDetailsBox"></div>
+
+    <button class="btn-gold-lg" style="width:100%;" onclick="closeAllModals()">Done • Keep Browsing Menu</button>
+  </div>
+
+  <!-- TABLE BOOKING MODAL -->
+  <div class="modal" id="bookingModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <h3>Reserve a Table</h3>
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <p class="sub">Book your table directly — request seedhe counter par confirm hogi.</p>
+    <input type="text" id="bookName" class="field-input" placeholder="Guest Name" />
+    <input type="tel" id="bookPhone" class="field-input" placeholder="Mobile Number" />
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <input type="number" id="bookGuests" class="field-input" value="4" min="1" max="30" />
+      <input type="time" id="bookTime" class="field-input" value="20:00" />
+    </div>
+    <button class="btn-gold-lg" style="width:100%;margin-top:6px;" onclick="submitBooking()">Confirm Table Reservation</button>
+  </div>
+
+  <!-- COUNTER PIN UNLOCK MODAL -->
+  <div class="modal" id="counterPinModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <h3>🔒 Counter Access</h3>
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <p class="sub">Sirf Counter Staff aur Owner ke liye. Apna Counter PIN darj karein.</p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="6" class="field-input" style="font-size:1.35rem;letter-spacing:0.35em;text-align:center;" placeholder="••••" onkeydown="if(event.key==='Enter') verifyCounterPin()" />
+    <button class="btn-gold-lg" style="width:100%;margin-top:4px;" onclick="verifyCounterPin()">Unlock Counter Screen</button>
+  </div>
+
+  <!-- ==================== SEPARATE COUNTER POS & SETTINGS SCREEN ==================== -->
+  <section class="counter-screen" id="counterScreen">
+    <div class="counter-topbar">
+      <div class="counter-title-box">
+        <span class="live-dot"></span>
+        <div>
+          <strong style="font-family:var(--font-display);font-size:1.15rem;color:var(--cream);" id="counterBrandHeader">SHAHI HANDI — Counter POS</strong>
+          <div style="font-size:0.7rem;color:var(--muted);" id="syncStatusText">Live Order Screen Active</div>
+        </div>
+      </div>
+
+      <!-- Quick Daily Table Code Bar right on Counter -->
+      <div class="daily-code-pill">
+        <span>Today's Code:</span>
+        <strong id="counterTopDailyCode">4829</strong>
+        <button onclick="generateNewDailyCode()" title="Generate New Daily Code">🔄 Change</button>
+      </div>
+
+      <div class="counter-tabs">
+        <button class="c-tab active" id="tabLiveOrders" onclick="switchCounterTab('orders')">Orders (<span id="liveOrderBadge">0</span>)</button>
+        <button class="c-tab" id="tabBookings" onclick="switchCounterTab('bookings')">Bookings (<span id="liveBookingBadge">0</span>)</button>
+        <button class="c-tab" id="tabCounterSettings" onclick="switchCounterTab('settings')">⚙️ Settings</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn-outline-sm" onclick="testCounterBell()" style="display:inline-block;">🔔</button>
+        <button class="close-btn" onclick="lockAndCloseCounter()" title="Lock & Exit Counter">✕</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: LIVE COUNTER ORDERS -->
+    <div class="counter-body" id="counterOrdersPane">
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Active Orders</span><strong id="kpiActive">0</strong></div>
+        <div class="kpi-card"><span>Preparing / Ready</span><strong id="kpiKitchen">0</strong></div>
+        <div class="kpi-card"><span>Completed Today</span><strong id="kpiCompleted">0</strong></div>
+        <div class="kpi-card"><span>Total Counter Sales</span><strong id="kpiRevenue">₹0</strong></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterCounterOrders('active', this)">Active Queue</button>
+          <button class="filter-pill" onclick="filterCounterOrders('all', this)">All Orders</button>
+          <button class="filter-pill" onclick="filterCounterOrders('served', this)">Served History</button>
+        </div>
+        <button class="btn-outline-sm" style="display:inline-block;border-color:rgba(231,76,60,0.4);color:#f1948a;" onclick="clearServedOrders()">Clear Served</button>
+      </div>
+
+      <div class="orders-grid" id="counterOrdersGrid"></div>
+    </div>
+
+    <!-- TAB 2: TABLE BOOKINGS -->
+    <div class="counter-body" id="counterBookingsPane" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-family:var(--font-display);font-size:1.6rem;">Table Reservations</h3>
+        <button class="btn-outline-sm" style="display:inline-block;border-color:rgba(231,76,60,0.4);color:#f1948a;" onclick="clearAllBookings()">Clear All</button>
+      </div>
+      <div class="orders-grid" id="counterBookingsGrid"></div>
+    </div>
+
+    <!-- TAB 3: SEPARATE COUNTER SETTINGS (TABLES + GPS DISTANCE + DAILY CODE + GENERAL) -->
+    <div class="counter-body" id="counterSettingsPane" style="display:none;">
+      <div class="settings-grid">
+
+        <!-- CARD 1: LIVE GPS LOCATION & DISTANCE LOCK -->
+        <div class="settings-card">
+          <h4>📍 Live Location & Distance Lock</h4>
+          <p class="hint">Restaurant ki live location set karein aur distance (meters) chunein taaki koi door se farzi order na kar sake.</p>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Enable GPS Distance Lock</strong>
+              <small>Sirf allowed distance ke andar se hi order accept hoga</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setGpsEnabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="btn-upi-pay" style="margin-bottom:12px;" onclick="captureShopGpsLocation()">
+            📍 Capture Current Restaurant Location
+          </button>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label class="field-label">Shop Latitude</label>
+              <input type="text" id="setShopLat" class="field-input" placeholder="e.g., 26.154200" />
+            </div>
+            <div>
+              <label class="field-label">Shop Longitude</label>
+              <input type="text" id="setShopLng" class="field-input" placeholder="e.g., 87.465100" />
+            </div>
+          </div>
+
+          <label class="field-label">Allowed Order Distance (Meters me)</label>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="setRadiusPreset(50)">50m</button>
+            <button type="button" class="preset-btn" onclick="setRadiusPreset(100)">100m</button>
+            <button type="button" class="preset-btn" onclick="setRadiusPreset(200)">200m</button>
+            <button type="button" class="preset-btn" onclick="setRadiusPreset(500)">500m</button>
+            <button type="button" class="preset-btn" onclick="setRadiusPreset(1000)">1 km</button>
+            <button type="button" class="preset-btn" onclick="setRadiusPreset(3000)">3 km</button>
+          </div>
+          <input type="number" id="setAllowedRadius" class="field-input" min="20" max="50000" placeholder="100" />
+
+          <button class="btn-gold-lg" style="width:100%;" onclick="saveCounterSettings()">Save Location Settings</button>
+        </div>
+
+        <!-- CARD 2: DAILY TABLE CODE (COUNTER CONTROLLED) -->
+        <div class="settings-card">
+          <h4>🔑 Daily Table Code (Counter Control)</h4>
+          <p class="hint">Rozana naya 4-digit code set karein. Bina aaj ke code ke koi customer order submit nahi kar payega.</p>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Require Daily Table Code</strong>
+              <small>Order se pehle customer ko aaj ka code dalna hoga</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setDailyCodeEnabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <label class="field-label">Today's Active Table Code</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px;">
+            <input type="text" id="setDailyCode" maxlength="6" class="field-input" style="font-size:1.35rem;letter-spacing:0.3em;text-align:center;font-weight:700;margin-bottom:0;" />
+            <button type="button" class="btn-gold-lg" style="padding:10px 16px;" onclick="generateNewDailyCode()">🔄 New Code</button>
+          </div>
+          <p style="font-size:0.74rem;color:var(--muted);margin-bottom:14px;" id="dailyCodeUpdatedNote">Last changed: Today</p>
+
+          <button class="btn-ghost-lg" style="width:100%;" onclick="saveCounterSettings()">Save Daily Code</button>
+        </div>
+
+        <!-- CARD 3: TABLE NUMBERS MANAGER + QR GENERATOR -->
+        <div class="settings-card">
+          <h4>🪑 Add / Manage Table Numbers & QR</h4>
+          <p class="hint">Naye table numbers add karein. Kisi bhi table par click karke uska QR code download kar sakte hain.</p>
+
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+            <input type="text" id="newTableInput" class="field-input" placeholder="e.g., Table 6, VIP 2, Cabin 1" style="margin-bottom:0;" onkeydown="if(event.key==='Enter') addNewTable()" />
+            <button type="button" class="btn-gold-lg" style="padding:10px 18px;" onclick="addNewTable()">+ Add Table</button>
+          </div>
+
+          <div class="table-chips-wrap" id="settingsTableChips"></div>
+
+          <label class="field-label">Live Website URL (QR Link ke liye)</label>
+          <input type="url" id="qrBaseUrl" class="field-input" placeholder="https://your-restaurant.netlify.app" oninput="updateTableQrPreview()" />
+
+          <label class="field-label">Selected Table for QR Sticker</label>
+          <select id="qrTableSelect" class="field-input" onchange="updateTableQrPreview()"></select>
+
+          <div class="qr-box">
+            <img id="tableQrPreview" src="" alt="Table QR Code" />
+          </div>
+          <p id="tableQrLinkText" style="font-size:0.74rem;color:var(--gold-light);text-align:center;word-break:break-all;margin-bottom:12px;"></p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button class="btn-ghost-lg" style="padding:10px;font-size:0.72rem;" onclick="copyTableLink()">Copy Link</button>
+            <a id="downloadQrBtn" href="#" target="_blank" download="table-qr.png" class="btn-gold-lg" style="padding:10px;font-size:0.72rem;text-align:center;text-decoration:none;">Download QR</a>
+          </div>
+        </div>
+
+        <!-- CARD 4: RESTAURANT, UPI, PIN & FIREBASE SYNC -->
+        <div class="settings-card">
+          <h4>🏪 Restaurant, UPI & Counter Security</h4>
+          <p class="hint">Restaurant details, UPI ID, Counter PIN aur Firebase sync URL yahan se update karein.</p>
+
+          <label class="field-label">Restaurant Name</label>
+          <input type="text" id="setRestName" class="field-input" />
+
+          <label class="field-label">Contact Phone</label>
+          <input type="text" id="setPhone" class="field-input" />
+
+          <label class="field-label">UPI ID (PhonePe / GPay / Paytm)</label>
+          <input type="text" id="setUpiId" class="field-input" placeholder="yourname@ybl" />
+
+          <label class="field-label">UPI Payee Name</label>
+          <input type="text" id="setPayeeName" class="field-input" />
+
+          <label class="field-label">Address</label>
+          <input type="text" id="setAddress" class="field-input" />
+
+          <label class="field-label">Counter Staff PIN (Customer Lock)</label>
+          <input type="text" id="setCounterPin" maxlength="6" class="field-input" placeholder="1234" />
+
+          <label class="field-label">Firebase Realtime Database URL (Multi-Device Live Sync)</label>
+          <input type="url" id="setFirebaseUrl" class="field-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+            <button class="btn-gold-lg" onclick="saveCounterSettings()">Save All Settings</button>
+            <button class="btn-ghost-lg" onclick="resetDefaultSettings()">Reset Default</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Added to order</div>
+
+  <script>
+    /* ================================================================
+       1. DEFAULT SETTINGS & STORAGE
+       (Multi-phone live sync ke liye apna Firebase URL yahan ya Counter Settings me daalein)
+    ================================================================ */
+    const DEFAULT_SETTINGS = {
+      restaurantName: "AL-ZEESHAN FAMILY RESTAURANT",
+      contactPhone: "+91 9878161608",
+      upiId: "yourname@ybl",
+      payeeName: "AL-ZEESHAN FAMILY RESTAURANT",
+      address: "Main Market Road, Near Gandhi Chowk, Bihar",
+      counterPin: "766752",
+      firebaseUrl: "https://al-zeeshan-family-restaurant-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      tables: ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "VIP 1"],
+      gpsEnabled: false,
+      shopLat: "",
+      shopLng: "",
+      allowedRadius: 100,
+      dailyCodeEnabled: true,
+      dailyCode: "4829",
+      dailyCodeUpdatedAt: "Today"
+    };
+
+    const SETTINGS_KEY = "shahi_counter_settings_v3";
+    const ORDERS_KEY = "shahi_counter_orders_v3";
+    const BOOKINGS_KEY = "shahi_counter_bookings_v3";
+    const LAST_ORDER_KEY = "shahi_customer_last_order_v3";
+
+    let CONFIG = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") };
+    if (!Array.isArray(CONFIG.tables) || CONFIG.tables.length === 0) {
+      CONFIG.tables = [...DEFAULT_SETTINGS.tables];
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let detectedTable = (urlParams.get("table") || urlParams.get("t") || "").trim();
+
+    function applyConfigToUI() {
+      document.title = `${CONFIG.restaurantName} — Royal Dum Biryani & Mughlai Kitchen`;
+      document.getElementById("brandNameNav").textContent = CONFIG.restaurantName;
+      document.getElementById("brandInitial").textContent = (CONFIG.restaurantName.trim()[0] || "S").toUpperCase();
+      document.getElementById("counterBrandHeader").textContent = `${CONFIG.restaurantName} — Counter POS`;
+      document.getElementById("footerAddress").textContent = CONFIG.address;
+      document.getElementById("footerPhone").textContent = `${CONFIG.contactPhone} • UPI & Cash Accepted`;
+      document.getElementById("upiIdDisplay").textContent = CONFIG.upiId;
+      document.getElementById("counterTopDailyCode").textContent = CONFIG.dailyCodeEnabled ? CONFIG.dailyCode : "OFF";
+
+      // Populate Customer Table Dropdown
+      const tableSelect = document.getElementById("custTable");
+      const currentVal = tableSelect.value;
+      const list = [...CONFIG.tables];
+      const formattedQR = detectedTable ? (/^table/i.test(detectedTable) ? detectedTable : `Table ${detectedTable}`) : "";
+      if (formattedQR && !list.includes(formattedQR)) list.unshift(formattedQR);
+
+      tableSelect.innerHTML = list.map(t => `<option value="${t}">${t}</option>`).join("");
+
+      if (formattedQR) {
+        tableSelect.value = formattedQR;
+      } else if (currentVal && list.includes(currentVal)) {
+        tableSelect.value = currentVal;
+      }
+
+      // Show/Hide Daily Code Input in Customer Cart
+      document.getElementById("dailyCodeCustomerBox").style.display = CONFIG.dailyCodeEnabled ? "block" : "none";
+
+      // Show GPS Lock Info in Customer Cart
+      const gpsBanner = document.getElementById("gpsStatusBanner");
+      if (CONFIG.gpsEnabled && CONFIG.shopLat && CONFIG.shopLng) {
+        gpsBanner.className = "security-status-box show";
+        gpsBanner.textContent = `📍 Location Check Active: Order sirf restaurant ke ${CONFIG.allowedRadius}m ke andar se accept hoga.`;
+      } else {
+        gpsBanner.className = "security-status-box";
+      }
+    }
+
+    function applyDetectedTable() {
+      if (!detectedTable) return;
+      const formatted = /^table/i.test(detectedTable) ? detectedTable : `Table ${detectedTable}`;
+      const badge = document.getElementById("navTableBadge");
+      badge.textContent = formatted;
+      badge.classList.add("visible");
+      document.getElementById("loaderSub").textContent = `Welcome to ${formatted}`;
+
+      const selectEl = document.getElementById("custTable");
+      selectEl.value = formatted;
+      selectEl.disabled = true;
+      selectEl.style.opacity = "0.78";
+
+      document.getElementById("cartTableText").textContent = formatted;
+      document.getElementById("cartTablePill").classList.add("show");
+    }
+
+    function unlockTableField() {
+      const selectEl = document.getElementById("custTable");
+      selectEl.disabled = false;
+      selectEl.style.opacity = "1";
+      selectEl.focus();
+      document.getElementById("cartTablePill").classList.remove("show");
+    }
+
+    // Fetch latest public settings (Daily Code, Tables, GPS Radius) from Firebase if connected
+    async function fetchPublicConfigFromCloud() {
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (!fb) return;
+      try {
+        const res = await fetch(`${fb}/publicConfig.json`);
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          CONFIG = { ...CONFIG, ...data };
+          if (!Array.isArray(CONFIG.tables) || CONFIG.tables.length === 0) CONFIG.tables = [...DEFAULT_SETTINGS.tables];
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(CONFIG));
+          applyConfigToUI();
+        }
+      } catch (e) {}
+    }
+
+    /* ================================================================
+       2. MENU DATA
+    ================================================================ */
+    const HERO_DISHES = [
+      {
+        id: "biryani", num: "01", tag: "SIGNATURE • DUM", title: "Chicken Dum", titleAccent: "Biryani", word: "Biriyani",
+        price: 349, type: "nonveg", category: "biryani", glow: "rgba(212, 163, 74, 0.28)",
+        desc: "Aged basmati sealed in a copper handi with saffron milk, caramelised onions, and overnight marinated chicken.",
+        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "butter-chicken", num: "02", tag: "ROYAL GRAVY • CLASSIC", title: "Butter", titleAccent: "Chicken", word: "Makhani",
+        price: 369, type: "nonveg", category: "curry", glow: "rgba(225, 118, 42, 0.28)",
+        desc: "Char-grilled chicken tikka simmered in velvety tomato gravy, white butter, and crushed kasuri methi.",
+        img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "tandoori", num: "03", tag: "CHARCOAL • CLAY OVEN", title: "Tandoori", titleAccent: "Chicken", word: "Tandoori",
+        price: 329, type: "nonveg", category: "tandoor", glow: "rgba(214, 78, 42, 0.28)",
+        desc: "Yogurt-marinated chicken roasted over blazing charcoal until smoky, charred at the edges, and juicy inside.",
+        img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "seekh", num: "04", tag: "SKEWERED • SPICED", title: "Mutton Seekh", titleAccent: "Kebab", word: "Seekh",
+        price: 359, type: "nonveg", category: "tandoor", glow: "rgba(196, 132, 62, 0.26)",
+        desc: "Hand-minced spiced mutton folded with fresh coriander, ginger, and roasted cumin, grilled crisp over embers.",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "tikka", num: "05", tag: "PURE VEG • TANDOOR", title: "Paneer", titleAccent: "Tikka", word: "Tikka",
+        price: 279, type: "veg", category: "tandoor", glow: "rgba(232, 168, 56, 0.28)",
+        desc: "Soft malai paneer cubes marinated in hung curd and saffron spices, skewered with crunchy capsicum and onion.",
+        img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "dal", num: "06", tag: "24-HOUR SLOW COOKED", title: "Dal", titleAccent: "Makhani", word: "Dal",
+        price: 269, type: "veg", category: "curry", glow: "rgba(180, 122, 58, 0.28)",
+        desc: "Whole black urad lentils simmered overnight on dying tandoor coals, finished with hand-churned butter and cream.",
+        img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "naan", num: "07", tag: "TANDOOR BREAD", title: "Garlic Butter", titleAccent: "Naan", word: "Naan",
+        price: 79, type: "veg", category: "bread", glow: "rgba(230, 192, 118, 0.25)",
+        desc: "Blistered clay-oven flatbread brushed generously with roasted garlic butter and fresh chopped coriander.",
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: "lassi", num: "08", tag: "CHILLED • KULHAD", title: "Mango", titleAccent: "Lassi", word: "Lassi",
+        price: 129, type: "veg", category: "drink", glow: "rgba(244, 184, 48, 0.30)",
+        desc: "Thick churned curd blended with sweet Alphonso mango pulp, green cardamom, and pistachio slivers.",
+        img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85"
+      }
+    ];
+
+    const EXTRA_BIRYANIS = [
+      { id: "mutton-dum", name: "Hyderabadi Mutton Dum Biryani", type: "nonveg", desc: "Tender bone-in goat slow-cooked with saffron rice & salan.", price: 429 },
+      { id: "awadhi-dum", name: "Awadhi Gosht Dum Biryani", type: "nonveg", desc: "Lucknowi style scented with kewra, rose water & desi ghee.", price: 449 },
+      { id: "chicken-tikka-biryani", name: "Chicken Tikka Dum Biryani", type: "nonveg", desc: "Smoky tandoor chicken tikka layered inside fragrant dum rice.", price: 379 },
+      { id: "egg-dum", name: "Egg Dum Biryani", type: "nonveg", desc: "Masala-seared boiled eggs layered with birista & spiced basmati.", price: 249 },
+      { id: "paneer-dum", name: "Shahi Paneer Dum Biryani", type: "veg", desc: "Charred paneer cubes, cashews & saffron rice sealed in handi.", price: 299 },
+      { id: "subz-dum", name: "Subz Nizami Dum Biryani", type: "veg", desc: "Seasonal vegetables, mint & golden potatoes cooked on slow dum.", price: 259 },
+      { id: "family-chicken", name: "Royal Family Chicken Handi (Serves 4)", type: "nonveg", desc: "Full sealed clay pot served with raita, salan & 4 gulab jamuns.", price: 1199 },
+      { id: "family-mutton", name: "Royal Family Mutton Handi (Serves 4)", type: "nonveg", desc: "Grand feast pot of mutton dum biryani with accompaniments.", price: 1499 }
+    ];
+
+    const ELEVEN_SPICES = [
+      { name: "Saffron (Kesar)", note: "Steeped in warm milk for golden hue & floral aroma", origin: "Pampore, Kashmir" },
+      { name: "Green Cardamom", note: "Sweet, bright fragrance that lifts the basmati", origin: "Idukki, Kerala" },
+      { name: "Black Cardamom", note: "Deep, smoky backbone for slow-simmered meat", origin: "Sikkim" },
+      { name: "Clove (Laung)", note: "Warm pungent heat balanced in the marinade", origin: "Malabar" },
+      { name: "Cinnamon (Dalchini)", note: "Subtle woody sweetness in parboiled rice", origin: "Ceylon" },
+      { name: "Star Anise", note: "Rich liquorice notes released under sealed steam", origin: "Arunachal" },
+      { name: "Bay Leaf (Tej Patta)", note: "Herbal depth infused into the cooking broth", origin: "Uttarakhand" },
+      { name: "Mace (Javitri)", note: "Delicate royal spice reserved for the final layer", origin: "Kerala" },
+      { name: "Shahi Jeera", note: "Earthy, nutty royal cumin toasted in pure ghee", origin: "Kashmir" },
+      { name: "Black Pepper", note: "Crisp cracked warmth across every bite", origin: "Wayanad" },
+      { name: "Kewra Essence", note: "Final aromatic mist before sealing the handi", origin: "Ganjam, Odisha" }
+    ];
+
+    /* ==================== PRELOADER & HERO ==================== */
+    (function runPreloader() {
+      const countEl = document.getElementById("loaderCount");
+      const barEl = document.getElementById("loaderBar");
+      const preloader = document.getElementById("preloader");
+      let val = 0;
+      const timer = setInterval(() => {
+        val += Math.floor(Math.random() * 10) + 5;
+        if (val >= 100) {
+          val = 100;
+          clearInterval(timer);
+          setTimeout(() => preloader.classList.add("hidden"), 280);
+        }
+        countEl.textContent = val;
+        barEl.style.width = val + "%";
+      }, 42);
+    })();
+
+    let activeIdx = 0;
+    function buildRail() {
+      document.getElementById("heroRail").innerHTML = HERO_DISHES.map((d, i) => `
+        <button class="rail-dot ${i === 0 ? 'active' : ''}" onclick="goToDish(${i})">${d.num}</button>
+      `).join("");
+    }
+
+    function renderHeroDish(idx, animate = true) {
+      const d = HERO_DISHES[idx];
+      const visualWrap = document.getElementById("dishVisualWrap");
+      const wordEl = document.getElementById("heroWord");
+      const apply = () => {
+        document.getElementById("heroNum").textContent = d.num;
+        document.getElementById("slideNow").textContent = d.num;
+        document.getElementById("heroTag").textContent = d.tag;
+        document.getElementById("heroTitle").innerHTML = `${d.title} <em>${d.titleAccent}</em>`;
+        document.getElementById("heroDesc").textContent = d.desc;
+        document.getElementById("heroPrice").textContent = `₹${d.price}`;
+        document.getElementById("heroPhoto").src = d.img;
+        document.getElementById("stageGlow").style.background =
+          `radial-gradient(circle, ${d.glow} 0%, rgba(212, 163, 74, 0.05) 45%, transparent 72%)`;
+        wordEl.textContent = d.word;
+        document.querySelectorAll(".rail-dot").forEach((el, i) => el.classList.toggle("active", i === idx));
+      };
+      if (!animate) { apply(); return; }
+      visualWrap.classList.add("switching");
+      wordEl.classList.add("switching");
+      setTimeout(() => { apply(); visualWrap.classList.remove("switching"); wordEl.classList.remove("switching"); }, 220);
+    }
+
+    function goToDish(i) { if (i !== activeIdx) { activeIdx = i; renderHeroDish(activeIdx, true); } }
+    function nextDish() { activeIdx = (activeIdx + 1) % HERO_DISHES.length; renderHeroDish(activeIdx, true); }
+    function prevDish() { activeIdx = (activeIdx - 1 + HERO_DISHES.length) % HERO_DISHES.length; renderHeroDish(activeIdx, true); }
+    function addActiveHeroDish() { addToCartById(HERO_DISHES[activeIdx].id); }
+
+    let touchStartX = 0;
+    const heroStage = document.getElementById("heroStage");
+    heroStage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    heroStage.addEventListener("touchend", e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) { if (diff < 0) nextDish(); else prevDish(); }
+    }, { passive: true });
+
+    (function initEmbers() {
+      const canvas = document.getElementById("emberCanvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, particles = [];
+      function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
+      window.addEventListener("resize", resize);
+      resize();
+      for (let i = 0; i < 26; i++) {
+        particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.6, vy: -(Math.random() * 0.45 + 0.15), vx: (Math.random() - 0.5) * 0.35, a: Math.random() * 0.5 + 0.15 });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.y += p.vy; p.x += p.vx;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 207, 133, ${p.a})`; ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    const storyChunks = document.querySelectorAll(".story-chunk");
+    window.addEventListener("scroll", () => {
+      document.getElementById("topNav").classList.toggle("scrolled", window.scrollY > 40);
+      const rect = document.getElementById("storyText").getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (rect.height + vh * 0.3)));
+      const litCount = Math.ceil(progress * storyChunks.length);
+      storyChunks.forEach((chunk, i) => chunk.classList.toggle("lit", i < litCount));
+    }, { passive: true });
+
+    function buildSpices() {
+      document.getElementById("spiceList").innerHTML = ELEVEN_SPICES.map((s, i) => `
+        <div class="spice-item ${i === 0 ? 'active' : ''}" onmouseenter="highlightSpice(${i}, this)" onclick="highlightSpice(${i}, this)">
+          <span class="spice-idx">${String(i + 1).padStart(2, "0")}</span>
+          <div><div class="spice-name">${s.name}</div><div class="spice-note">${s.note}</div></div>
+          <span class="spice-origin">${s.origin}</span>
+        </div>`).join("");
+    }
+    function highlightSpice(i, el) {
+      document.querySelectorAll(".spice-item").forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("activeSpiceLabel").textContent = `${String(i + 1).padStart(2, "0")} / 11 • ${ELEVEN_SPICES[i].name}`;
+    }
+
+    function renderSignatureMenu(filter = "all") {
+      const filtered = HERO_DISHES.filter(d => {
+        if (filter === "all") return true;
+        if (filter === "veg" || filter === "nonveg") return d.type === filter;
+        if (filter === "biryani") return d.category === "biryani";
+        return true;
+      });
+      document.getElementById("signatureMenuList").innerHTML = filtered.map(d => `
+        <div class="menu-row">
+          <img class="menu-thumb" src="${d.img}" alt="${d.title}" />
+          <div>
+            <div class="menu-row-title"><span class="veg-dot ${d.type === 'nonveg' ? 'nonveg' : ''}"></span>${d.title} ${d.titleAccent}</div>
+            <div class="menu-row-desc">${d.desc}</div>
+          </div>
+          <div class="menu-row-right">
+            <span class="menu-price">₹${d.price}</span>
+            <button class="btn-add-mini" onclick="addToCartById('${d.id}')">+ Add</button>
+          </div>
+        </div>`).join("");
+    }
+    function filterMenu(type, btn) {
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSignatureMenu(type);
+    }
+
+    function renderBiryaniTwoCol() {
+      document.getElementById("biryaniTwoCol").innerHTML = EXTRA_BIRYANIS.map(b => `
+        <div class="compact-dish">
+          <div>
+            <h4><span class="veg-dot ${b.type === 'nonveg' ? 'nonveg' : ''}"></span> ${b.name}</h4>
+            <p>${b.desc}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+            <span class="menu-price" style="font-size:1.25rem;min-width:auto;">₹${b.price}</span>
+            <button class="btn-add-mini" onclick="addToCartById('${b.id}')">+</button>
+          </div>
+        </div>`).join("");
+    }
+
+    /* ================================================================
+       3. GPS DISTANCE CALCULATION & SECURITY VERIFICATION
+    ================================================================ */
+    function getDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function verifyCustomerGpsLocation() {
+      return new Promise((resolve) => {
+        if (!CONFIG.gpsEnabled || !CONFIG.shopLat || !CONFIG.shopLng) {
+          resolve({ ok: true, distance: null });
+          return;
+        }
+        const gpsBanner = document.getElementById("gpsStatusBanner");
+        gpsBanner.className = "security-status-box show";
+        gpsBanner.textContent = "📍 Live location check ho rahi hai... Please Allow dabayein.";
+
+        if (!navigator.geolocation) {
+          gpsBanner.className = "security-status-box show err";
+          gpsBanner.textContent = "❌ Is browser me GPS support nahi hai.";
+          resolve({ ok: false, msg: "GPS browser me available nahi hai" });
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const shopLat = parseFloat(CONFIG.shopLat);
+            const shopLng = parseFloat(CONFIG.shopLng);
+            const maxMeters = Number(CONFIG.allowedRadius) || 100;
+            const dist = getDistanceMeters(pos.coords.latitude, pos.coords.longitude, shopLat, shopLng);
+            const rounded = Math.round(dist);
+
+            if (dist <= maxMeters) {
+              gpsBanner.className = "security-status-box show ok";
+              gpsBanner.textContent = `✅ Location Verified (${rounded}m away • Allowed: ${maxMeters}m)`;
+              resolve({ ok: true, distance: rounded });
+            } else {
+              gpsBanner.className = "security-status-box show err";
+              gpsBanner.textContent = `❌ Aap restaurant se ${rounded}m door hain! Order sirf ${maxMeters}m ke andar se kar sakte hain.`;
+              resolve({ ok: false, msg: `Aap ${rounded}m door hain (Max ${maxMeters}m allowed)` });
+            }
+          },
+          () => {
+            gpsBanner.className = "security-status-box show err";
+            gpsBanner.textContent = "❌ Location permission nahi mili. Order karne ke liye Phone GPS ON karein aur Allow dabayein.";
+            resolve({ ok: false, msg: "Order ke liye GPS Location ON karna zaroori hai" });
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
+        );
+      });
+    }
+
+    /* ================================================================
+       4. CUSTOMER CART, DAILY CODE CHECK, GPS CHECK & UPI CHECKOUT
+    ================================================================ */
+    const ALL_ITEMS = [
+      ...HERO_DISHES.map(d => ({ id: d.id, name: `${d.title} ${d.titleAccent}`, price: d.price })),
+      ...EXTRA_BIRYANIS.map(b => ({ id: b.id, name: b.name, price: b.price }))
+    ];
+    let cart = {};
+    let paymentMode = "UPI";
+    let currentUpiUrl = "";
+    let lastVerifiedDistance = null;
+    let customerActiveOrder = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || "null");
+
+    function getCartTotal() {
+      return Object.values(cart).reduce((s, i) => s + i.qty * i.price, 0);
+    }
+
+    function addToCartById(id) {
+      const item = ALL_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (!cart[id]) cart[id] = { ...item, qty: 0 };
+      cart[id].qty += 1;
+      updateCartUI();
+      showToast(`Added ${item.name}`);
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function setPaymentMode(mode) {
+      paymentMode = mode;
+      document.getElementById("payOptUpi").classList.toggle("active", mode === "UPI");
+      document.getElementById("payOptCash").classList.toggle("active", mode === "CASH");
+      const btn = document.getElementById("btnCheckoutPrimary");
+      const total = getCartTotal();
+      if (mode === "UPI") {
+        btn.textContent = total > 0 ? `Pay ₹${total} via UPI` : "Pay Now via UPI";
+        btn.style.background = "linear-gradient(135deg, #27ae60, #1f8e4d)";
+        btn.style.color = "#fff";
+      } else {
+        btn.textContent = "Confirm Order (Pay at Counter)";
+        btn.style.background = "var(--gold)";
+        btn.style.color = "#090705";
+      }
+    }
+
+    function updateCartUI() {
+      const items = Object.values(cart);
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const total = getCartTotal();
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+      setPaymentMode(paymentMode);
+
+      const wrap = document.getElementById("cartItemsWrap");
+      if (items.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:40px;font-size:0.9rem;">Your handi cart is empty.<br/>Tap "+ Add" on any dish to begin.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = items.map(i => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-price">₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</div>
+          </div>
+          <div class="qty-box">
+            <button onclick="changeQty('${i.id}', -1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty('${i.id}', 1)">+</button>
+          </div>
+        </div>`).join("");
+    }
+
+    async function handleCheckout() {
+      const items = Object.values(cart);
+      if (items.length === 0) {
+        showToast("Please add at least one dish first!");
+        return;
+      }
+
+      // Sync latest daily code & GPS settings before validating
+      await fetchPublicConfigFromCloud();
+
+      // 1. Check Daily Table Code (if enabled from Counter)
+      if (CONFIG.dailyCodeEnabled) {
+        const enteredCode = document.getElementById("custDailyCode").value.trim();
+        if (!enteredCode) {
+          showToast("Aaj ka Table Code darj karein (Staff se poochein)");
+          document.getElementById("custDailyCode").focus();
+          return;
+        }
+        if (enteredCode !== String(CONFIG.dailyCode).trim()) {
+          showToast("❌ Galat Table Code! Sahi code counter se confirm karein.");
+          document.getElementById("custDailyCode").style.borderColor = "var(--red)";
+          return;
+        }
+        document.getElementById("custDailyCode").style.borderColor = "var(--green)";
+      }
+
+      // 2. Check Live GPS Distance Lock (if enabled from Counter)
+      const gpsCheck = await verifyCustomerGpsLocation();
+      if (!gpsCheck.ok) {
+        showToast(gpsCheck.msg || "Location check failed!");
+        return;
+      }
+      lastVerifiedDistance = gpsCheck.distance;
+
+      // 3. Proceed to Cash or UPI
+      if (paymentMode === "CASH") {
+        finalizeCustomerOrder("CASH / COUNTER");
+        return;
+      }
+
+      const total = getCartTotal();
+      const tableVal = document.getElementById("custTable").value || "Table 1";
+      const note = `${CONFIG.restaurantName} - ${tableVal}`;
+
+      currentUpiUrl =
+        `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}` +
+        `&pn=${encodeURIComponent(CONFIG.payeeName)}` +
+        `&am=${total.toFixed(2)}` +
+        `&cu=INR` +
+        `&tn=${encodeURIComponent(note)}`;
+
+      document.getElementById("upiAmountText").textContent = `₹${total}`;
+      document.getElementById("upiQrImg").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(currentUpiUrl)}`;
+
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("upiModal").classList.add("open");
+      launchUpiApp();
+    }
+
+    function launchUpiApp() {
+      if (currentUpiUrl) window.location.href = currentUpiUrl;
+    }
+
+    function copyUpiId() {
+      navigator.clipboard?.writeText(CONFIG.upiId);
+      showToast("UPI ID copied: " + CONFIG.upiId);
+    }
+
+    async function finalizeCustomerOrder(payStatus) {
+      const items = Object.values(cart);
+      if (items.length === 0) return;
+
+      const name = document.getElementById("custName").value.trim() || "Guest";
+      const table = document.getElementById("custTable").value || "Table 1";
+      const total = getCartTotal();
+
+      const orderObj = {
+        id: "ORD-" + Date.now().toString().slice(-5),
+        createdAt: Date.now(),
+        timeStr: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        guest: name,
+        table: table,
+        payment: payStatus,
+        distanceInfo: lastVerifiedDistance !== null ? `${lastVerifiedDistance}m verified` : "Direct",
+        status: "new",
+        total: total,
+        items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price }))
+      };
+
+      await pushOrderToCounter(orderObj);
+
+      customerActiveOrder = orderObj;
+      localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(orderObj));
+
+      cart = {};
+      document.getElementById("custDailyCode").value = "";
+      updateCartUI();
+      closeAllModals();
+      openLiveTrackerModal();
+      updateFloatingTrackerBtn();
+      showToast("Order Confirmed & Sent to Counter!");
+    }
+
+    function openLiveTrackerModal() {
+      if (!customerActiveOrder) return;
+      renderLiveReceiptUI(customerActiveOrder);
+      closeAllModals();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("orderSuccessModal").classList.add("open");
+    }
+
+    function renderLiveReceiptUI(order) {
+      document.getElementById("receiptSubtitle").textContent = `${order.id} • ${order.table} • ${order.timeStr}`;
+      const statusOrder = ["new", "preparing", "ready", "served"];
+      const curIdx = Math.max(0, statusOrder.indexOf(order.status || "new"));
+      document.querySelectorAll("#trackerSteps .t-step").forEach((el, idx) => {
+        el.classList.remove("done", "current");
+        if (idx < curIdx) el.classList.add("done");
+        else if (idx === curIdx) el.classList.add("current");
+      });
+
+      const itemsHtml = (order.items || []).map(it => `
+        <div class="receipt-line">
+          <span>${it.name} × ${it.qty}</span>
+          <span>₹${it.price * it.qty}</span>
+        </div>`).join("");
+
+      document.getElementById("receiptDetailsBox").innerHTML = `
+        <div class="receipt-line" style="color:var(--muted);font-size:0.78rem;">
+          <span>Guest: <strong style="color:var(--cream);">${order.guest}</strong></span>
+          <span style="color:var(--gold-light);font-weight:700;">${order.payment}</span>
+        </div>
+        ${itemsHtml}
+        <div class="receipt-line" style="padding-top:8px;margin-top:4px;border-top:1px solid var(--border);font-weight:700;">
+          <span>Total Amount</span>
+          <span style="color:var(--gold-light);font-size:1.1rem;">₹${order.total}</span>
+        </div>`;
+    }
+
+    function updateFloatingTrackerBtn() {
+      const btn = document.getElementById("trackFloatingBtn");
+      if (!customerActiveOrder) { btn.classList.remove("show"); return; }
+      const statusMap = { new: "Order Received", preparing: "Cooking Now", ready: "Ready to Serve", served: "Order Served" };
+      document.getElementById("trackFloatingText").textContent = `${customerActiveOrder.id} • ${statusMap[customerActiveOrder.status] || "Live"}`;
+      btn.classList.add("show");
+    }
+
+    async function refreshCustomerOrderStatus() {
+      if (!customerActiveOrder) return;
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (fb) {
+        try {
+          const res = await fetch(`${fb}/orders/${customerActiveOrder.id}.json`);
+          const data = await res.json();
+          if (data && data.id) {
+            customerActiveOrder = data;
+            localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(data));
+          }
+        } catch (e) {}
+      } else {
+        const localOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+        const found = localOrders.find(o => o.id === customerActiveOrder.id);
+        if (found) {
+          customerActiveOrder = found;
+          localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(found));
+        }
+      }
+      updateFloatingTrackerBtn();
+      if (document.getElementById("orderSuccessModal").classList.contains("open")) {
+        renderLiveReceiptUI(customerActiveOrder);
+      }
+    }
+
+    async function submitBooking() {
+      const name = document.getElementById("bookName").value.trim();
+      const phone = document.getElementById("bookPhone").value.trim();
+      const guests = document.getElementById("bookGuests").value || "2";
+      const time = document.getElementById("bookTime").value || "20:00";
+      if (!name || !phone) { showToast("Please enter guest name & mobile number"); return; }
+
+      const bookingObj = {
+        id: "BKG-" + Date.now().toString().slice(-4),
+        createdAt: Date.now(), name, phone, guests, time, dateStr: new Date().toLocaleDateString()
+      };
+
+      allCounterBookings.unshift(bookingObj);
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(allCounterBookings));
+
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (fb) {
+        try {
+          await fetch(`${fb}/bookings/${bookingObj.id}.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(bookingObj)
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById("bookName").value = "";
+      document.getElementById("bookPhone").value = "";
+      closeAllModals();
+      showToast(`Table Reserved (${bookingObj.id}) for ${guests} Guests at ${time}`);
+    }
+
+    /* ================================================================
+       5. COUNTER POS, TABLE MANAGER, GPS SETUP & DAILY CODE CONTROL
+    ================================================================ */
+    let counterUnlocked = false;
+    let counterOrderFilter = "active";
+    let allCounterOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+    let allCounterBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || "[]");
+    let lastKnownOrderCount = allCounterOrders.length;
+
+    function openCounterPinModal() {
+      if (counterUnlocked) { openCounterScreen(); return; }
+      closeAllModals();
+      document.getElementById("pinInput").value = "";
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("counterPinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 120);
+    }
+
+    function verifyCounterPin() {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === String(CONFIG.counterPin)) {
+        counterUnlocked = true;
+        closeAllModals();
+        openCounterScreen();
+        showToast("Counter Unlocked");
+      } else {
+        showToast("Wrong Counter PIN!");
+        document.getElementById("pinInput").value = "";
+      }
+    }
+
+    function openCounterScreen() {
+      if (!counterUnlocked) return;
+      document.getElementById("counterScreen").classList.add("open");
+      switchCounterTab("orders");
+      loadSettingsForm();
+      syncCounterData(false);
+    }
+
+    function lockAndCloseCounter() {
+      counterUnlocked = false;
+      document.getElementById("counterScreen").classList.remove("open");
+      showToast("Counter Locked");
+    }
+
+    function switchCounterTab(tab) {
+      document.getElementById("tabLiveOrders").classList.toggle("active", tab === "orders");
+      document.getElementById("tabBookings").classList.toggle("active", tab === "bookings");
+      document.getElementById("tabCounterSettings").classList.toggle("active", tab === "settings");
+
+      document.getElementById("counterOrdersPane").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("counterBookingsPane").style.display = tab === "bookings" ? "block" : "none";
+      document.getElementById("counterSettingsPane").style.display = tab === "settings" ? "block" : "none";
+
+      if (tab === "settings") { loadSettingsForm(); updateTableQrPreview(); }
+      if (tab === "bookings") { renderCounterBookings(); }
+    }
+
+    /* ---- 1-Tap Daily Table Code Change (from Counter Topbar or Settings) ---- */
+    async function generateNewDailyCode() {
+      const newCode = String(Math.floor(1000 + Math.random() * 9000));
+      const nowLabel = new Date().toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      CONFIG.dailyCode = newCode;
+      CONFIG.dailyCodeEnabled = true;
+      CONFIG.dailyCodeUpdatedAt = nowLabel;
+
+      document.getElementById("setDailyCode").value = newCode;
+      document.getElementById("setDailyCodeEnabled").checked = true;
+      document.getElementById("dailyCodeUpdatedNote").textContent = `Last changed: ${nowLabel}`;
+
+      await persistSettingsEverywhere();
+      showToast(`Naya Daily Table Code: ${newCode}`);
+    }
+
+    /* ---- Capture Live Restaurant GPS Location ---- */
+    function captureShopGpsLocation() {
+      if (!navigator.geolocation) {
+        showToast("Is device/browser me GPS support nahi hai");
+        return;
+      }
+      showToast("Restaurant ki live GPS location le rahe hain...");
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          document.getElementById("setShopLat").value = lat;
+          document.getElementById("setShopLng").value = lng;
+          document.getElementById("setGpsEnabled").checked = true;
+
+          CONFIG.shopLat = lat;
+          CONFIG.shopLng = lng;
+          CONFIG.gpsEnabled = true;
+          await persistSettingsEverywhere();
+          showToast(`✅ Shop Location Set (${lat}, ${lng})`);
+        },
+        () => {
+          showToast("❌ GPS fail — phone me Location ON karein aur Allow dabayein");
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+
+    function setRadiusPreset(meters) {
+      document.getElementById("setAllowedRadius").value = meters;
+    }
+
+    /* ---- Table Number Manager (Add / Remove / Select for QR) ---- */
+    function renderTableManagerUI() {
+      const chipsWrap = document.getElementById("settingsTableChips");
+      const qrSelect = document.getElementById("qrTableSelect");
+      const prevSelected = qrSelect.value;
+
+      chipsWrap.innerHTML = CONFIG.tables.map((t, i) => `
+        <span class="table-chip" onclick="selectTableForQr('${t.replace(/'/g, "\\'")}')">
+          <span>🪑 ${t}</span>
+          <button type="button" onclick="event.stopPropagation(); removeTable(${i})" title="Remove Table">✕</button>
+        </span>
+      `).join("");
+
+      qrSelect.innerHTML = CONFIG.tables.map(t => `<option value="${t}">${t}</option>`).join("");
+      if (prevSelected && CONFIG.tables.includes(prevSelected)) qrSelect.value = prevSelected;
+      updateTableQrPreview();
+    }
+
+    async function addNewTable() {
+      const input = document.getElementById("newTableInput");
+      let val = input.value.trim();
+      if (!val) { showToast("Table number likhein (e.g., Table 6)"); return; }
+      if (/^\d+$/.test(val)) val = `Table ${val}`;
+      if (CONFIG.tables.includes(val)) { showToast("Ye table already add hai"); return; }
+
+      CONFIG.tables.push(val);
+      input.value = "";
+      await persistSettingsEverywhere();
+      renderTableManagerUI();
+      selectTableForQr(val);
+      showToast(`${val} added!`);
+    }
+
+    async function removeTable(index) {
+      if (CONFIG.tables.length <= 1) {
+        showToast("Kam se kam 1 table rehna zaroori hai");
+        return;
+      }
+      const removed = CONFIG.tables.splice(index, 1)[0];
+      await persistSettingsEverywhere();
+      renderTableManagerUI();
+      showToast(`${removed} removed`);
+    }
+
+    function selectTableForQr(tableName) {
+      document.getElementById("qrTableSelect").value = tableName;
+      updateTableQrPreview();
+    }
+
+    async function persistSettingsEverywhere() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(CONFIG));
+      applyConfigToUI();
+
+      // Sync public config (without Counter PIN) to Firebase so customer phones get instant updates
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (fb) {
+        const publicPayload = {
+          restaurantName: CONFIG.restaurantName,
+          contactPhone: CONFIG.contactPhone,
+          upiId: CONFIG.upiId,
+          payeeName: CONFIG.payeeName,
+          address: CONFIG.address,
+          tables: CONFIG.tables,
+          gpsEnabled: CONFIG.gpsEnabled,
+          shopLat: CONFIG.shopLat,
+          shopLng: CONFIG.shopLng,
+          allowedRadius: CONFIG.allowedRadius,
+          dailyCodeEnabled: CONFIG.dailyCodeEnabled,
+          dailyCode: CONFIG.dailyCode,
+          dailyCodeUpdatedAt: CONFIG.dailyCodeUpdatedAt
+        };
+        try {
+          await fetch(`${fb}/publicConfig.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(publicPayload)
+          });
+        } catch (e) {}
+      }
+    }
+
+    function loadSettingsForm() {
+      document.getElementById("setRestName").value = CONFIG.restaurantName;
+      document.getElementById("setPhone").value = CONFIG.contactPhone;
+      document.getElementById("setUpiId").value = CONFIG.upiId;
+      document.getElementById("setPayeeName").value = CONFIG.payeeName;
+      document.getElementById("setAddress").value = CONFIG.address;
+      document.getElementById("setCounterPin").value = CONFIG.counterPin;
+      document.getElementById("setFirebaseUrl").value = CONFIG.firebaseUrl || "";
+
+      document.getElementById("setGpsEnabled").checked = Boolean(CONFIG.gpsEnabled);
+      document.getElementById("setShopLat").value = CONFIG.shopLat || "";
+      document.getElementById("setShopLng").value = CONFIG.shopLng || "";
+      document.getElementById("setAllowedRadius").value = CONFIG.allowedRadius || 100;
+
+      document.getElementById("setDailyCodeEnabled").checked = Boolean(CONFIG.dailyCodeEnabled);
+      document.getElementById("setDailyCode").value = CONFIG.dailyCode || "4829";
+      document.getElementById("dailyCodeUpdatedNote").textContent = `Last changed: ${CONFIG.dailyCodeUpdatedAt || "Today"}`;
+
+      const baseInput = document.getElementById("qrBaseUrl");
+      if (!baseInput.value) {
+        const cleanUrl = window.location.href.split("?")[0];
+        baseInput.value = cleanUrl.startsWith("http") ? cleanUrl : "https://your-restaurant.netlify.app";
+      }
+      renderTableManagerUI();
+    }
+
+    async function saveCounterSettings() {
+      const newPin = document.getElementById("setCounterPin").value.trim();
+      if (newPin.length < 4) {
+        showToast("Counter PIN kam se kam 4 digit ka rakhein");
+        return;
+      }
+      const dailyCodeVal = document.getElementById("setDailyCode").value.trim();
+      if (document.getElementById("setDailyCodeEnabled").checked && dailyCodeVal.length < 3) {
+        showToast("Daily Table Code kam se kam 3-4 digit ka rakhein");
+        return;
+      }
+
+      CONFIG = {
+        ...CONFIG,
+        restaurantName: document.getElementById("setRestName").value.trim() || DEFAULT_SETTINGS.restaurantName,
+        contactPhone: document.getElementById("setPhone").value.trim() || DEFAULT_SETTINGS.contactPhone,
+        upiId: document.getElementById("setUpiId").value.trim() || DEFAULT_SETTINGS.upiId,
+        payeeName: document.getElementById("setPayeeName").value.trim() || DEFAULT_SETTINGS.payeeName,
+        address: document.getElementById("setAddress").value.trim() || DEFAULT_SETTINGS.address,
+        counterPin: newPin,
+        firebaseUrl: document.getElementById("setFirebaseUrl").value.trim(),
+        gpsEnabled: document.getElementById("setGpsEnabled").checked,
+        shopLat: document.getElementById("setShopLat").value.trim(),
+        shopLng: document.getElementById("setShopLng").value.trim(),
+        allowedRadius: Math.max(20, Number(document.getElementById("setAllowedRadius").value) || 100),
+        dailyCodeEnabled: document.getElementById("setDailyCodeEnabled").checked,
+        dailyCode: dailyCodeVal || CONFIG.dailyCode,
+        dailyCodeUpdatedAt: new Date().toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+      };
+
+      await persistSettingsEverywhere();
+      loadSettingsForm();
+      syncCounterData(false);
+      showToast("✅ All Counter Settings Saved!");
+    }
+
+    async function resetDefaultSettings() {
+      CONFIG = { ...DEFAULT_SETTINGS, tables: [...DEFAULT_SETTINGS.tables] };
+      await persistSettingsEverywhere();
+      loadSettingsForm();
+      showToast("Settings Reset to Default");
+    }
+
+    function updateTableQrPreview() {
+      const base = (document.getElementById("qrBaseUrl").value.trim() || "https://your-restaurant.netlify.app").replace(/\/+$/, "");
+      const tVal = document.getElementById("qrTableSelect").value || CONFIG.tables[0] || "Table 1";
+      const fullLink = `${base}?table=${encodeURIComponent(tVal)}`;
+      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=10&data=${encodeURIComponent(fullLink)}`;
+
+      document.getElementById("tableQrPreview").src = qrImgUrl;
+      document.getElementById("tableQrLinkText").textContent = fullLink;
+      document.getElementById("downloadQrBtn").href = qrImgUrl;
+    }
+
+    function copyTableLink() {
+      const link = document.getElementById("tableQrLinkText").textContent;
+      navigator.clipboard?.writeText(link);
+      showToast("Table QR link copied!");
+    }
+
+    /* ---- Orders & Bookings Sync ---- */
+    async function pushOrderToCounter(orderObj) {
+      allCounterOrders.unshift(orderObj);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allCounterOrders));
+
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (fb) {
+        try {
+          await fetch(`${fb}/orders/${orderObj.id}.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(orderObj)
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function syncCounterData(playAlertIfNew = true) {
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (fb) {
+        try {
+          const [ordRes, bkgRes] = await Promise.all([fetch(`${fb}/orders.json`), fetch(`${fb}/bookings.json`)]);
+          const ordData = await ordRes.json();
+          const bkgData = await bkgRes.json();
+          if (ordData && typeof ordData === "object") {
+            allCounterOrders = Object.values(ordData).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            localStorage.setItem(ORDERS_KEY, JSON.stringify(allCounterOrders));
+          }
+          if (bkgData && typeof bkgData === "object") {
+            allCounterBookings = Object.values(bkgData).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            localStorage.setItem(BOOKINGS_KEY, JSON.stringify(allCounterBookings));
+          }
+          document.getElementById("syncStatusText").textContent = "Cloud Sync Connected • Live";
+        } catch (e) {
+          document.getElementById("syncStatusText").textContent = "Local Device Sync Active";
+        }
+      } else {
+        allCounterOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+        allCounterBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || "[]");
+        document.getElementById("syncStatusText").textContent = "Local Sync (Multi-phone ke liye Settings me Firebase URL daalein)";
+      }
+
+      if (playAlertIfNew && allCounterOrders.length > lastKnownOrderCount) {
+        testCounterBell();
+        showToast("New Order Received on Counter!");
+      }
+      lastKnownOrderCount = allCounterOrders.length;
+      renderCounterOrders();
+      renderCounterBookings();
+    }
+
+    setInterval(() => {
+      if (counterUnlocked) syncCounterData(true);
+      if (customerActiveOrder && customerActiveOrder.status !== "served") refreshCustomerOrderStatus();
+    }, 4000);
+
+    window.addEventListener("storage", e => {
+      if ((e.key === ORDERS_KEY || e.key === BOOKINGS_KEY) && counterUnlocked) syncCounterData(true);
+      if (e.key === ORDERS_KEY && customerActiveOrder) refreshCustomerOrderStatus();
+      if (e.key === SETTINGS_KEY) {
+        CONFIG = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") };
+        applyConfigToUI();
+      }
+    });
+
+    async function updateOrderStatus(orderId, newStatus) {
+      const idx = allCounterOrders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      allCounterOrders[idx].status = newStatus;
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allCounterOrders));
+      renderCounterOrders();
+
+      if (customerActiveOrder && customerActiveOrder.id === orderId) {
+        customerActiveOrder.status = newStatus;
+        localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(customerActiveOrder));
+        updateFloatingTrackerBtn();
+      }
+
+      const fb = (CONFIG.firebaseUrl || "").trim().replace(/\/+$/, "");
+      if (fb) {
+        try {
+          await fetch(`${fb}/orders/${orderId}/status.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(newStatus)
+          });
+        } catch (e) {}
+      }
+      showToast(`Order ${orderId} → ${newStatus.toUpperCase()}`);
+    }
+
+    function clearServedOrders() {
+      allCounterOrders = allCounterOrders.filter(o => o.status !== "served");
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(allCounterOrders));
+      lastKnownOrderCount = allCounterOrders.length;
+      renderCounterOrders();
+      showToast("Served orders cleared");
+    }
+
+    function clearAllBookings() {
+      allCounterBookings = [];
+      localStorage.setItem(BOOKINGS_KEY, "[]");
+      renderCounterBookings();
+      showToast("Bookings cleared");
+    }
+
+    function filterCounterOrders(filter, btn) {
+      counterOrderFilter = filter;
+      document.querySelectorAll("#counterOrdersPane .filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCounterOrders();
+    }
+
+    function renderCounterOrders() {
+      const activeList = allCounterOrders.filter(o => o.status !== "served");
+      const kitchenList = allCounterOrders.filter(o => o.status === "preparing" || o.status === "ready");
+      const servedList = allCounterOrders.filter(o => o.status === "served");
+      const revenue = allCounterOrders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+      document.getElementById("liveOrderBadge").textContent = activeList.length;
+      document.getElementById("kpiActive").textContent = activeList.length;
+      document.getElementById("kpiKitchen").textContent = kitchenList.length;
+      document.getElementById("kpiCompleted").textContent = servedList.length;
+      document.getElementById("kpiRevenue").textContent = `₹${revenue}`;
+
+      let list = allCounterOrders;
+      if (counterOrderFilter === "active") list = activeList;
+      if (counterOrderFilter === "served") list = servedList;
+
+      const grid = document.getElementById("counterOrdersGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;background:#120f0c;border:1px dashed var(--border);border-radius:16px;color:var(--muted);">
+          Abhi is queue me koi order nahi hai. Jaise hi customer order karega, yahan bell bajegi aur card turant dikhega.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(o => `
+        <div class="order-card status-${o.status}">
+          <div>
+            <div class="order-card-top">
+              <div>
+                <span class="order-table-tag">${o.table}</span>
+                <div style="font-size:0.86rem;font-weight:600;color:var(--cream);">${o.guest}</div>
+                <div style="font-size:0.72rem;color:var(--muted);">${o.id} • ${o.timeStr} ${o.distanceInfo ? "• 📍 " + o.distanceInfo : ""}</div>
+              </div>
+              <span class="status-pill ${o.status}">${o.status}</span>
+            </div>
+
+            <div class="order-items-list" style="margin-top:12px;">
+              ${(o.items || []).map(it => `
+                <div>
+                  <span>${it.name} × <strong>${it.qty}</strong></span>
+                  <span style="color:var(--muted);">₹${it.price * it.qty}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="order-card-foot">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.74rem;color:var(--gold-light);font-weight:600;">${o.payment}</span>
+              <strong style="font-family:var(--font-editorial);font-size:1.45rem;color:var(--cream);">₹${o.total}</strong>
+            </div>
+            <div class="order-actions-row">
+              <button class="act-btn prep" onclick="updateOrderStatus('${o.id}', 'preparing')">Preparing</button>
+              <button class="act-btn ready" onclick="updateOrderStatus('${o.id}', 'ready')">Ready</button>
+              <button class="act-btn done" onclick="updateOrderStatus('${o.id}', 'served')">Served ✓</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderCounterBookings() {
+      document.getElementById("liveBookingBadge").textContent = allCounterBookings.length;
+      const grid = document.getElementById("counterBookingsGrid");
+      if (allCounterBookings.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#120f0c;border:1px dashed var(--border);border-radius:16px;color:var(--muted);">
+          Abhi koi table booking nahi aayi hai.
+        </div>`;
+        return;
+      }
+      grid.innerHTML = allCounterBookings.map(b => `
+        <div class="order-card">
+          <div>
+            <span class="order-table-tag">${b.guests} Guests • ${b.time}</span>
+            <div style="font-size:1rem;font-weight:700;color:var(--cream);margin-top:6px;">${b.name}</div>
+            <div style="font-size:0.84rem;color:var(--gold-light);margin-top:2px;">📞 ${b.phone}</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">${b.id} • ${b.dateStr}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    function testCounterBell() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [880, 1174.66].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.18);
+          gain.gain.setValueAtTime(0.28, ctx.currentTime + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.18);
+          osc.stop(ctx.currentTime + idx * 0.18 + 0.7);
+        });
+      } catch (e) {}
+    }
+
+    /* ==================== MODALS & TOAST ==================== */
+    function openCart() {
+      closeAllModals();
+      fetchPublicConfigFromCloud();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+    function openBooking() {
+      closeAllModals();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("bookingModal").classList.add("open");
+    }
+    function closeAllModals() {
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("bookingModal").classList.remove("open");
+      document.getElementById("upiModal").classList.remove("open");
+      document.getElementById("counterPinModal").classList.remove("open");
+      document.getElementById("orderSuccessModal").classList.remove("open");
+    }
+    let toastTimer;
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    /* ==================== INIT ==================== */
+    applyConfigToUI();
+    applyDetectedTable();
+    buildRail();
+    renderHeroDish(0, false);
+    buildSpices();
+    renderSignatureMenu("all");
+    renderBiryaniTwoCol();
+    updateCartUI();
+    updateFloatingTrackerBtn();
+    fetchPublicConfigFromCloud();
+  </script>
+</body>
+</html>
